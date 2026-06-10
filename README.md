@@ -1,7 +1,6 @@
-
 # DeepSign: Interfaz Inteligente de Traducción de Lengua de Señas Colombiana (LSC)
 
-DeepSign es un ecosistema de mediación lingüística basado en visión artificial diseñado para entornos escolares. El objetivo principal es romper las barreras de comunicación entre estudiantes con discapacidad auditiva y personas oyentes, transformando las señas capturadas por una cámara web en texto y voz sintética en tiempo real.
+DeepSign es un ecosistema de mediación lingüística basado en visión artificial diseñado para entornos escolares. Su objetivo principal es eliminar las barreras de comunicación entre estudiantes con discapacidad auditiva y personas oyentes, transformando las señas capturadas por una cámara web en texto y voz sintética en tiempo real.
 
 ---
 
@@ -10,67 +9,121 @@ DeepSign es un ecosistema de mediación lingüística basado en visión artifici
 ```text
 DeepSign/
 │
-├── env/                         # Entorno virtual aislado de Python (Ignorado en Git)
-├── dataset/                     # Directorio raíz del Dataset (.txt por seña)
-├── hand_landmarker.task         # Modelo binario de IA de Google (MediaPipe)
-├── test.py                      # Script de verificación de cámara y malla de IA
-├── crear_dataset.py             # Script de captura y estructuración del dataset
-├── requirements.txt             # Librerías y dependencias del proyecto
-└── README.md                    # Guía de despliegue (Este archivo)
-Guía de Despliegue: Cómo Activar Todo desde Cero
-Si descargas este proyecto en una computadora nueva o quieres volver a ejecutarlo en tu entorno actual usando Git Bash / CMD, sigue estos pasos en orden:
+├── env/                         # Entorno virtual aislado de Python (ignorado en Git)
+├── dataset/                     # Directorio raíz del dataset
+├── hand_landmarker.task         # Modelo de IA de Google MediaPipe
+├── test.py                      # Verificación de cámara y detección de manos
+├── crear_dataset.py             # Captura y estructuración del dataset
+├── requirements.txt             # Dependencias del proyecto
+└── README.md                    # Documentación principal
+```
 
-1. Clonar el Proyecto (Para computadoras nuevas)
-Bash
+---
+
+## Guía de Despliegue
+
+Si descargas este proyecto en una computadora nueva o deseas volver a ejecutarlo desde cero, sigue los siguientes pasos.
+
+### 1. Clonar el Proyecto
+
+```bash
 cd ~/Desktop
-git clone [https://github.com/TU_USUARIO/DeepSign.git](https://github.com/TU_USUARIO/DeepSign.git)
+git clone https://github.com/TU_USUARIO/DeepSign.git
 cd DeepSign
-(Reemplaza TU_USUARIO por tu perfil real de GitHub).
+```
 
-2. Crear y Activar el Entorno Virtual (Python)
-Para aislar las librerías del proyecto y evitar conflictos con el sistema:
+> Reemplaza `TU_USUARIO` por tu nombre de usuario de GitHub.
 
-Si usas Git Bash (MINGW64):
+---
 
-Bash
+### 2. Crear y Activar el Entorno Virtual
+
+#### Git Bash (MINGW64)
+
+```bash
 python -m venv env
 source env/Scripts/activate
-Si usas CMD (Símbolo del Sistema):
+```
 
-DOS
+#### CMD (Símbolo del Sistema)
+
+```cmd
 python -m venv env
 env\Scripts\activate
-Nota: Sabrás que está activo porque aparecerá (env) al inicio de tu línea de comandos.
+```
 
-3. Instalar Dependencias (Desde el Requirements)
-No necesitas instalar librería por librería. Con el entorno activo, ejecuta este comando para instalar todo automáticamente con las versiones exactas:
+Cuando el entorno esté activo aparecerá `(env)` al inicio de la línea de comandos.
 
-Bash
+---
+
+### 3. Instalar Dependencias
+
+Con el entorno virtual activado, instala todas las librerías necesarias:
+
+```bash
 pip install -r requirements.txt
-4. Descargar el Modelo de IA (hand_landmarker.task)
-El "cerebro" que detecta las manos no se sube a GitHub porque es un archivo binario. Descárgalo directamente en la raíz de la carpeta ejecutando este comando en tu terminal:
+```
 
-Bash
-curl -o hand_landmarker.task [https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task](https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task)
-Instrucciones de Uso y Captura
-Paso A: Validar la Malla de IA
-Comprueba que MediaPipe detecta tus articulaciones correctamente en tiempo real:
+---
 
-Bash
+### 4. Descargar el Modelo de IA
+
+El archivo `hand_landmarker.task` no se almacena en GitHub debido a su tamaño. Descárgalo en la raíz del proyecto ejecutando:
+
+```bash
+curl -o hand_landmarker.task https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+```
+
+---
+
+## Uso del Sistema
+
+### Paso A: Validar la Detección de Manos
+
+Verifica que MediaPipe detecte correctamente las articulaciones de la mano en tiempo real.
+
+```bash
 python test.py
-Acción: Pon tu mano frente a la cámara, verás los puntos azules de control artificial.
+```
 
-Salir: Presiona la tecla q en la ventana de video.
+**Acciones:**
 
-Paso B: Alimentar el Dataset de Señas
-Para registrar nuevos patrones geométricos y entrenar el traductor de señas:
+* Coloca tu mano frente a la cámara.
+* Deberías observar la malla de puntos y conexiones sobre la mano detectada.
+* Presiona `q` para cerrar la aplicación.
 
-Bash
+---
+
+### Paso B: Crear y Alimentar el Dataset
+
+Para registrar nuevas señas y generar muestras para el entrenamiento:
+
+```bash
 python crear_dataset.py
-El script creará automáticamente las carpetas dentro de dataset/.
+```
 
-Realiza la seña de forma estática frente a la cámara.
+El sistema creará automáticamente las carpetas necesarias dentro de `dataset/`.
 
-Presiona la Barra Espaciadora para capturar una muestra (guarda entre 30 y 50 muestras por seña cambiando ligeramente la distancia o posición).
+#### Captura de muestras
 
-Presiona q para cerrar el programa de forma segura.
+1. Realiza una seña estática frente a la cámara.
+2. Presiona la **barra espaciadora** para guardar una muestra.
+3. Captura entre **30 y 50 muestras por seña**, variando ligeramente la distancia y posición de la mano.
+4. Presiona `q` para cerrar el programa de forma segura.
+
+---
+
+## Tecnologías Utilizadas
+
+* Python 3.x
+* OpenCV
+* MediaPipe
+* NumPy
+* Visión Artificial
+* Procesamiento de Lengua de Señas Colombiana (LSC)
+
+---
+
+## Objetivo Social
+
+DeepSign busca promover la inclusión educativa mediante herramientas de inteligencia artificial capaces de facilitar la comunicación entre estudiantes sordos y oyentes, contribuyendo a la construcción de entornos escolares más accesibles y equitativos.
